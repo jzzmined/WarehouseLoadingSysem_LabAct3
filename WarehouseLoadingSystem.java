@@ -51,7 +51,7 @@ public class WarehouseLoadingSystem{
   }
   private static void ViewWarehouseStack(){
       if(warehouseStack.isEmpty()){
-          System.out.println("No containers stored.");
+          System.out.println("No items in warehouse.");
           return;
       }
       System.out.println("\nTOP -> ");
@@ -73,7 +73,7 @@ public class WarehouseLoadingSystem{
   }
   private static void ViewWaitingTruck(){
    	if(truckQueue.isEmpty()){
-   	System.out.println("No containers available to load.");
+   	System.out.println("No trucks waiting.");
    	return;
    		}
    		System.out.println("\nFRONT -> ");
@@ -84,19 +84,19 @@ public class WarehouseLoadingSystem{
    	}
    	private static void LoadNextTruck() {
    		if (warehouseStack.isEmpty()) {
-   			System.out.println("No containers stored.");
+   			System.out.println("No items in warehouse.");
    			return;
    }
    if (truckQueue.isEmpty()) {
-       System.out.println("No containers available to load.");
+       System.out.println("No trucks waiting.");
        return;
    }
    Item items = warehouseStack.pop();
    Truck trucks = truckQueue.poll();
 
    System.out.println("Loaded: " + items + " -> " + trucks +'\n'
-                    + "Remaining Containers: "  +warehouseStack.size() +"\n"
-                    + "Remaining Ships Waiting: " +truckQueue.size());
+                    + "Remaining Items in Warehouse "  +warehouseStack.size() +"\n"
+                    + "Remaining Trucks Waiting: " +truckQueue.size());
    		}
    public static void main(String[] args) {
    Scanner scan = new Scanner(System.in);
@@ -131,3 +131,4 @@ public class WarehouseLoadingSystem{
 
    
     
+
